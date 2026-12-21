@@ -885,6 +885,149 @@ a.click();
 
 render();
 
+async function analyseFacebook() {
+
+  const url = document.getElementById("facebookURL").value.trim();
+  const item = document.getElementById("facebookItem").value.trim();
+  const price = Number(document.getElementById("facebookPrice").value);
+  const costs = Number(document.getElementById("facebookCosts").value) || 0;
+
+  const result = document.getElementById("facebookResult");
+
+  if (!url || !url.includes("facebook.com")) {
+    alert("Please enter a Facebook Marketplace link.");
+    return;
+  }
+
+  if (!item || price <= 0) {
+    alert("Please enter the item name and listing price.");
+    return;
+  }
+
+  result.style.display = "block";
+  result.innerHTML = "<p>Researching resale prices...</p>";
+
+  try {
+
+    const response = await fetch(
+      "/api/ebay-search?q=" + encodeURIComponent(item) + "&limit=10"
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.items || !data.items.length) {
+      throw new Error(data.error || "No comparable listings found.");
+    }
+
+    const prices = data.items
+      .map(x => Number(x.price))
+      .filter(x => x > 0)
+      .sort((a,b) => a-b);
+
+    const middle = Math.floor(prices.length / 2);
+
+    const resale = prices.length % 2
+      ? prices[middle]
+      : (prices[middle-1] + prices[middle]) / 2;
+
+    const profit = resale - price - costs;
+    const roi = (profit / price) * 100;
+
+    const verdict =
+      profit >= 50 ? "GOOD DEAL" :
+      profit > 0 ? "NEGOTIATE" :
+      "AVOID";
+
+    const saved = {
+      name: item,
+      buy: price,
+      sell: resale,
+      costs: costs,
+      profit: profit,
+      roi: roi,
+      url: url
+    };
+
+    window.facebookAnalysis = saved;
+
+    result.innerHTML = `
+      <h3>${escapeHTML(item)}</h3>
+
+      <div class="settings-line">
+        <span>Facebook asking price</span>
+        <b>${money(price)}</b>
+      </div>
+
+      <div class="settings-line">
+        <span>Estimated resale reference</span>
+        <b>${money(resale)}</b>
+      </div>
+
+      <div class="settings-line">
+        <span>Extra costs</span>
+        <b>${money(costs)}</b>
+      </div>
+
+      <h2 class="green">
+        Estimated profit: ${money(profit)}
+      </h2>
+
+      <p>Estimated ROI: ${roi.toFixed(1)}%</p>
+
+      <span class="tag">${verdict}</span>
+
+      <p class="fine">
+        Compared against ${prices.length} active eBay asking prices.
+        This is not verified sold-price data.
+      </p>
+
+      <button class="primary" onclick="saveFacebookDeal()">
+        SAVE THIS DEAL
+      </button>
+
+      <p>
+        <a class="link" href="${escapeHTML(url)}"
+           target="_blank" rel="noopener">
+           Open Facebook listing
+        </a>
+      </p>
+    `;
+
+  } catch(error) {
+
+    result.innerHTML = `
+      <h3>Research unavailable</h3>
+      <p>${escapeHTML(error.message)}</p>
+      <p class="fine">
+        Check your eBay API connection and try again.
+      </p>
+    `;
+
+  }
+}
+
+function saveFacebookDeal() {
+
+  if (!window.facebookAnalysis) return;
+
+  const d = window.facebookAnalysis;
+
+  deals.push({
+    name: d.name,
+    buy: d.buy,
+    sell: d.sell,
+    costs: d.costs,
+    profit: d.profit,
+    roi: d.roi
+  });
+
+  localStorage.setItem("fcDeals", JSON.stringify(deals));
+
+  render();
+
+  alert("Facebook deal saved!");
+}
+
 </script>
 
 </body>
