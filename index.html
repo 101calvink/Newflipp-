@@ -3,1032 +3,1110 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FLIPCHECK | Deal Intelligence</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0f14">
+<title>FLIPCHECK — Find your next flip</title>
 
 <style>
 :root {
-  --bg:#090c10;
-  --panel:#111820;
-  --panel2:#17212b;
-  --border:#25323d;
-  --text:#f1f5f4;
-  --muted:#87969b;
-  --green:#b7f36b;
-  --green2:#8edc48;
+  --bg:#0b0f14;
+  --surface:#121922;
+  --surface2:#19232e;
+  --line:#263441;
+  --text:#f4f7fa;
+  --muted:#8998a6;
+  --green:#91e65b;
+  --green-dark:#1c3020;
+  --red:#ff7777;
+  --amber:#f4c46c;
 }
 
-* {
-  box-sizing:border-box;
-}
+* { box-sizing:border-box; }
 
 body {
   margin:0;
   background:var(--bg);
   color:var(--text);
-  font-family:Inter,Arial,sans-serif;
+  font-family:Inter,system-ui,-apple-system,sans-serif;
+  font-size:14px;
+  line-height:1.5;
 }
 
-button,input,select {
-  font:inherit;
-}
+button,input,select { font:inherit; }
 
 button {
   cursor:pointer;
-}
-
-.layout {
-  display:grid;
-  grid-template-columns:245px 1fr;
-  min-height:100vh;
-}
-
-.sidebar {
-  background:#0d1218;
-  border-right:1px solid var(--border);
-  padding:27px 19px;
-  display:flex;
-  flex-direction:column;
-}
-
-.logo {
-  font-size:25px;
-  font-weight:900;
-  letter-spacing:2px;
-}
-
-.logo span {
-  color:var(--green);
-}
-
-.logo-sub {
-  font-size:10px;
-  color:var(--muted);
-  letter-spacing:2px;
-  margin-top:6px;
-}
-
-.nav-title {
-  font-size:10px;
-  color:var(--muted);
-  margin:35px 0 12px;
-  letter-spacing:1.5px;
-}
-
-.nav {
-  display:grid;
-  gap:7px;
-}
-
-.nav button {
-  padding:13px;
-  text-align:left;
-  color:#9ba9ae;
-  background:transparent;
-  border:1px solid transparent;
-  border-radius:9px;
-}
-
-.nav button.active {
-  background:#1b2930;
-  color:var(--green);
-  border-color:#30423c;
-}
-
-.nav button:hover {
-  background:#17212b;
-}
-
-.sidebar-bottom {
-  margin-top:auto;
-  padding:14px;
-  border:1px solid var(--border);
+  border:1px solid var(--line);
   border-radius:12px;
-  background:var(--panel);
+  background:var(--surface2);
+  color:var(--text);
+  padding:13px 16px;
+  transition:.2s;
 }
 
-.sidebar-bottom small {
-  color:var(--muted);
+button:hover { filter:brightness(1.12); }
+
+button:disabled {
+  opacity:.55;
+  cursor:not-allowed;
 }
 
-main {
-  padding:35px;
-  max-width:1550px;
+button.primary {
+  background:var(--green);
+  color:#10170b;
+  border:0;
+  font-weight:850;
+}
+
+input,select {
   width:100%;
-  margin:auto;
+  background:#0c131a;
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:15px;
+  outline:none;
+  min-width:0;
 }
 
-.topbar {
+input:focus,select:focus { border-color:var(--green); }
+
+a { color:var(--green); }
+
+.app {
+  width:100%;
+  max-width:1250px;
+  margin:auto;
+  padding:0 24px 40px;
+}
+
+header {
   display:flex;
-  justify-content:space-between;
   align-items:center;
+  justify-content:space-between;
   gap:15px;
-  margin-bottom:30px;
+  padding:25px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.brand {
+  font-size:23px;
+  font-weight:950;
+  letter-spacing:-1px;
+}
+
+.brand span { color:var(--green); }
+
+.header-right {
+  color:var(--muted);
+  font-size:12px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.dot {
+  width:8px;
+  height:8px;
+  display:inline-block;
+  background:var(--amber);
+  border-radius:50%;
+}
+
+nav {
+  display:flex;
+  gap:7px;
+  padding:17px 0;
+  overflow-x:auto;
+}
+
+nav button {
+  background:transparent;
+  border-color:transparent;
+  color:var(--muted);
+  white-space:nowrap;
+  padding:10px 14px;
+}
+
+nav button.active {
+  color:var(--green);
+  background:var(--green-dark);
+  border-color:#345137;
+}
+
+.page { display:none; }
+.page.active { display:block; }
+
+.hero {
+  padding:28px 0 22px;
 }
 
 .eyebrow {
   color:var(--green);
+  text-transform:uppercase;
+  letter-spacing:1.5px;
   font-size:10px;
-  letter-spacing:2px;
-  font-weight:bold;
-}
-
-h1 {
-  font-size:29px;
-  margin:8px 0;
-}
-
-.subtitle {
-  color:var(--muted);
-  font-size:13px;
-}
-
-.status {
-  border:1px solid var(--border);
-  background:var(--panel);
-  border-radius:30px;
-  padding:9px 14px;
-  font-size:11px;
-  color:var(--muted);
-}
-
-.status i {
-  display:inline-block;
-  width:7px;
-  height:7px;
-  background:#e9b85c;
-  border-radius:50%;
-  margin-right:7px;
-}
-
-.stats {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:15px;
-  margin-bottom:22px;
-}
-
-.stat {
-  background:var(--panel);
-  border:1px solid var(--border);
-  padding:21px;
-  border-radius:13px;
-}
-
-.stat small {
-  color:var(--muted);
-  font-size:11px;
-}
-
-.stat strong {
-  display:block;
-  font-size:27px;
-  margin-top:12px;
-}
-
-.green {
-  color:var(--green);
-}
-
-.columns {
-  display:grid;
-  grid-template-columns:1.5fr 1fr;
-  gap:17px;
-}
-
-.panel {
-  background:var(--panel);
-  border:1px solid var(--border);
-  padding:21px;
-  border-radius:14px;
-  margin-bottom:17px;
-}
-
-.panel-heading {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin-bottom:18px;
-}
-
-h2 {
-  font-size:16px;
-  margin:0;
-}
-
-h3 {
-  font-size:14px;
-}
-
-.tag {
-  color:var(--green);
-  font-size:10px;
-  background:#253427;
-  padding:6px 9px;
-  border-radius:20px;
-}
-
-.search-box {
-  background:#0b1117;
-  border:1px solid var(--border);
-  padding:15px;
-  border-radius:11px;
-  margin-bottom:15px;
-}
-
-.search-box input {
-  background:transparent;
-  border:0;
-  outline:0;
-  color:white;
-  width:100%;
-}
-
-.filters {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:13px;
-}
-
-.filter {
-  background:#1a252e;
-  border:1px solid var(--border);
-  color:#a9b6b9;
-  padding:8px 11px;
-  border-radius:7px;
-  font-size:11px;
-}
-
-.filter.selected {
-  border-color:var(--green);
-  color:var(--green);
-}
-
-.field {
-  margin-bottom:14px;
-}
-
-.field label {
-  display:block;
-  color:var(--muted);
-  font-size:11px;
-  margin-bottom:7px;
-}
-
-.field input,
-.field select {
-  width:100%;
-  padding:12px;
-  background:#0b1117;
-  border:1px solid var(--border);
-  border-radius:8px;
-  color:white;
-  outline:none;
-}
-
-.field input:focus {
-  border-color:var(--green);
-}
-
-.primary {
-  width:100%;
-  padding:13px;
-  background:var(--green);
-  color:#10180b;
-  border:0;
-  border-radius:8px;
   font-weight:800;
 }
 
-.primary:hover {
-  background:var(--green2);
+h1 {
+  font-size:34px;
+  letter-spacing:-1.5px;
+  line-height:1.15;
+  margin:8px 0;
+}
+
+h2 {
+  font-size:18px;
+  letter-spacing:-.3px;
+  margin:0 0 8px;
+}
+
+h3 {
+  font-size:15px;
+  margin:0 0 8px;
+}
+
+.muted { color:var(--muted); }
+.small { font-size:12px; }
+.green { color:var(--green); }
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin:18px 0 22px;
+}
+
+.stat {
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:18px;
+  min-width:0;
+}
+
+.stat-label {
+  font-size:11px;
+  color:var(--muted);
+}
+
+.stat-value {
+  font-size:27px;
+  font-weight:900;
+  margin-top:5px;
+  letter-spacing:-1px;
+  overflow-wrap:anywhere;
+}
+
+.panel {
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:21px;
+  margin-bottom:16px;
+  min-width:0;
+}
+
+.panel-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:15px;
+}
+
+.analyser-intro {
+  margin-bottom:20px;
+}
+
+.field {
+  display:grid;
+  gap:7px;
+  margin-bottom:15px;
+}
+
+.field label {
+  color:var(--muted);
+  font-size:11px;
+  font-weight:750;
+  letter-spacing:.5px;
+}
+
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0 13px;
+}
+
+.span2 { grid-column:span 2; }
+
+.full {
+  width:100%;
+  padding:17px;
+  font-size:15px;
 }
 
 .result {
+  background:#0d1514;
+  border:1px solid #34523a;
+  border-radius:14px;
+  padding:19px;
+  margin-top:18px;
+}
+
+.result.error {
+  background:#1b1415;
+  border-color:#583438;
+}
+
+.result h3 { font-size:16px; }
+
+.result-profit {
+  font-size:34px;
+  font-weight:950;
+  letter-spacing:-1px;
+  margin:8px 0;
+}
+
+.result-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
   margin-top:15px;
-  padding:17px;
-  background:#0b1411;
-  border:1px solid #344c37;
+}
+
+.result-box {
+  background:#15201d;
   border-radius:10px;
-  display:none;
+  padding:12px;
 }
 
-.result strong {
-  font-size:27px;
-  color:var(--green);
-}
-
-.deal-row {
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  padding:15px 0;
-  border-bottom:1px solid var(--border);
-}
-
-.deal-row:last-child {
-  border:0;
-}
-
-.deal-name {
-  font-weight:bold;
-  font-size:13px;
-}
-
-.deal-description {
+.result-box span {
   color:var(--muted);
   font-size:11px;
-  margin-top:6px;
-}
-
-.deal-profit {
-  color:var(--green);
-  font-weight:bold;
-}
-
-.empty {
-  color:var(--muted);
-  text-align:center;
-  padding:25px 10px;
-  font-size:12px;
-}
-
-.page {
-  display:none;
-}
-
-.page.active {
   display:block;
 }
 
-.settings-line {
-  padding:14px 0;
-  border-bottom:1px solid var(--border);
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
+.result-box b {
+  font-size:17px;
+  display:block;
+  margin-top:4px;
+}
+
+.notice {
+  background:#211e16;
+  color:#f2d79e;
+  border:1px solid #51452c;
+  border-radius:12px;
+  padding:13px;
+  margin-bottom:15px;
   font-size:12px;
 }
 
-.settings-line span {
+.deal-list {
+  display:grid;
+  gap:10px;
+}
+
+.deal {
+  background:var(--surface2);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+
+.deal-title { font-weight:800; }
+
+.deal-meta {
+  font-size:11px;
   color:var(--muted);
+  margin-top:4px;
 }
 
-@media(max-width:950px) {
-  .layout {
-    grid-template-columns:1fr;
-  }
-
-  .sidebar {
-    padding:16px;
-  }
-
-  .nav-title,.sidebar-bottom {
-    display:none;
-  }
-
-  .nav {
-    display:flex;
-    flex-wrap:wrap;
-    margin-top:18px;
-  }
-
-  .nav button {
-    padding:10px;
-    font-size:11px;
-  }
-
-  main {
-    padding:18px;
-  }
-
-  .stats {
-    grid-template-columns:repeat(2,1fr);
-  }
-
-  .columns {
-    grid-template-columns:1fr;
-  }
+.deal-profit {
+  text-align:right;
+  color:var(--green);
+  font-size:18px;
+  font-weight:900;
+  white-space:nowrap;
 }
 
-@media(max-width:480px) {
-  h1 {
-    font-size:23px;
+.deal-actions {
+  display:flex;
+  gap:7px;
+  margin-top:8px;
+  justify-content:flex-end;
+}
+
+.deal-actions button {
+  padding:6px 9px;
+  font-size:11px;
+}
+
+.empty {
+  padding:25px;
+  text-align:center;
+  color:var(--muted);
+  border:1px dashed var(--line);
+  border-radius:12px;
+}
+
+.pill {
+  display:inline-block;
+  border-radius:20px;
+  padding:4px 9px;
+  background:var(--green-dark);
+  color:var(--green);
+  font-size:10px;
+  font-weight:850;
+  margin-top:8px;
+}
+
+.pill.warn {
+  color:var(--amber);
+  background:#342a1a;
+}
+
+.pill.bad {
+  color:var(--red);
+  background:#351e21;
+}
+
+.actions {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+
+.actions button { flex:1; }
+
+.divider {
+  height:1px;
+  background:var(--line);
+  margin:18px 0;
+}
+
+.setting-row {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.setting-row:last-child { border:0; }
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin-top:12px;
+}
+
+td {
+  padding:10px 4px;
+  border-bottom:1px solid var(--line);
+  font-size:12px;
+}
+
+td:last-child {
+  text-align:right;
+  font-weight:750;
+}
+
+footer {
+  border-top:1px solid var(--line);
+  padding:20px 0;
+  margin-top:25px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+@media(max-width:650px) {
+  .app { padding:0 15px 30px; }
+
+  header { padding:19px 0; }
+
+  .header-right { font-size:10px; }
+
+  nav { padding:12px 0; }
+
+  nav button {
+    padding:9px 11px;
+    font-size:12px;
   }
 
-  .topbar {
-    align-items:flex-start;
-    flex-direction:column;
-  }
+  h1 { font-size:29px; }
+
+  .stats { gap:8px; }
+
+  .stat { padding:13px 10px; }
+
+  .stat-value { font-size:21px; }
+
+  .stat-label { font-size:10px; }
+
+  .panel { padding:16px; }
+
+  .form-grid { grid-template-columns:1fr; }
+
+  .span2 { grid-column:auto; }
+
+  .deal { padding:12px; }
+
+  .deal-profit { font-size:16px; }
+}
+
+@media(max-width:370px) {
+  .stats { grid-template-columns:1fr 1fr; }
+  .stats .stat:last-child { grid-column:span 2; }
 }
 </style>
 </head>
 
 <body>
+<div class="app">
 
-<div class="layout">
+<header>
+  <div class="brand">FLIP<span>CHECK</span></div>
+  <div class="header-right">
+    <i class="dot" id="statusDot"></i>
+    <span id="connectionStatus">Checking connection</span>
+  </div>
+</header>
 
-<aside class="sidebar">
-
-<div class="logo">FLIP<span>CHECK</span></div>
-<div class="logo-sub">DEAL INTELLIGENCE</div>
-
-<div class="nav-title">WORKSPACE</div>
-
-<nav class="nav">
-<button class="active" onclick="page('dashboard',this)">▦ Dashboard</button>
-<button onclick="page('finder',this)">⌕ Deal finder</button>
-<button onclick="page('saved',this)">◇ Saved deals</button>
-<button onclick="page('calculator',this)">£ Calculator</button>
-<button onclick="page('settings',this)">⚙ Settings</button>
+<nav>
+  <button class="active" data-page="dashboard">Home</button>
+  <button data-page="analyser">Analyse</button>
+  <button data-page="saved">Saved deals</button>
+  <button data-page="calculator">Calculator</button>
+  <button data-page="settings">Settings</button>
 </nav>
 
-<div class="sidebar-bottom">
-<small>YOUR SEARCH AREA</small>
-<h3>Bath, Somerset</h3>
-<small>30 mile radius · £50 minimum</small>
-</div>
-
-</aside>
-
-<main>
-
-<div class="topbar">
-<div>
-<div class="eyebrow">RESALE INTELLIGENCE / 01</div>
-<h1 id="pageTitle">Dashboard</h1>
-<div class="subtitle">Your next profitable flip starts here.</div>
-</div>
-
-<div class="status">
-<i></i> LIVE SCANNER NOT CONNECTED
-</div>
-</div>
-
 <!-- DASHBOARD -->
-
-<div class="panel" id="facebookAnalyser">
-  <div class="panel-heading">
-    <h2>Facebook listing analyser</h2>
-    <span class="tag">NEW FEATURE</span>
+<section class="page active" id="dashboard">
+  <div class="hero">
+    <div class="eyebrow">Resale dashboard</div>
+    <h1>Find your next flip.</h1>
+    <p class="muted">Spot the deal. Check the numbers. Make a profit.</p>
   </div>
 
-  <p class="subtitle">
-    Paste a Marketplace listing and estimate its resale potential.
-  </p>
-
-  <div class="field">
-    <label>FACEBOOK MARKETPLACE URL</label>
-    <input
-      id="facebookURL"
-      type="url"
-      placeholder="Paste your Facebook listing link"
-    >
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-label">SAVED DEALS</div>
+      <div class="stat-value" id="statDeals">0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">POTENTIAL PROFIT</div>
+      <div class="stat-value green" id="statProfit">£0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">AVERAGE ROI</div>
+      <div class="stat-value" id="statRoi">0%</div>
+    </div>
   </div>
 
-  <div class="field">
-    <label>ITEM NAME (IF KNOWN)</label>
-    <input
-      id="facebookItem"
-      placeholder="e.g. PlayStation 5"
-    >
+  <div class="panel">
+    <div class="analyser-intro">
+      <div class="eyebrow">Deal finder</div>
+      <h2>Analyse a Marketplace listing</h2>
+      <p class="muted small">Paste a listing link, enter the item and its price, then compare it with eBay UK asking prices.</p>
+    </div>
+
+    <div class="field">
+      <label>FACEBOOK MARKETPLACE URL</label>
+      <input id="facebookURL" placeholder="Paste listing URL here">
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label>ITEM NAME</label>
+        <input id="facebookItem" placeholder="e.g. Audi A3">
+      </div>
+      <div class="field">
+        <label>LISTING PRICE (£)</label>
+        <input id="facebookPrice" type="number" min="0" step=".01" placeholder="1800">
+      </div>
+      <div class="field span2">
+        <label>EXTRA COSTS (£)</label>
+        <input id="facebookCosts" type="number" min="0" step=".01" value="0">
+      </div>
+    </div>
+
+    <button class="primary full" id="analyseButton" onclick="analyseFacebook()">
+      Analyse listing →
+    </button>
+
+    <div id="facebookResult"></div>
   </div>
 
-  <div class="field">
-    <label>LISTING PRICE (£)</label>
-    <input
-      id="facebookPrice"
-      type="number"
-      min="0"
-      step="0.01"
-      placeholder="e.g. 150"
-    >
+  <div class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Recent deals</h2>
+        <div class="muted small">Your latest saved opportunities</div>
+      </div>
+      <button onclick="showPage('saved')">View all</button>
+    </div>
+    <div id="recentDeals" class="deal-list"></div>
   </div>
 
-  <div class="field">
-    <label>EXTRA COSTS (£)</label>
-    <input
-      id="facebookCosts"
-      type="number"
-      min="0"
-      step="0.01"
-      value="0"
-    >
+  <div class="panel">
+    <h2>Your search area</h2>
+    <div class="setting-row"><span class="muted">Location</span><b>Bath, Somerset</b></div>
+    <div class="setting-row"><span class="muted">Search radius</span><b>30 miles</b></div>
+    <div class="setting-row"><span class="muted">Minimum profit</span><b class="green">£50</b></div>
+    <div class="setting-row"><span class="muted">Target scan interval</span><b>30 minutes</b></div>
+  </div>
+</section>
+
+<!-- ANALYSER -->
+<section class="page" id="analyser">
+  <div class="hero">
+    <div class="eyebrow">Research tool</div>
+    <h1>Deal analyser.</h1>
+    <p class="muted">Check a listing before spending your money.</p>
   </div>
 
-  <button class="primary" onclick="analyseFacebook()">
-    ANALYSE LISTING →
-  </button>
+  <div class="panel">
+    <h2>Analyse a listing</h2>
+    <p class="muted small">Enter the Facebook listing details. The link itself is not automatically scraped.</p>
 
-  <div id="facebookResult" class="result"></div>
-</div>
+    <div class="field">
+      <label>FACEBOOK LISTING URL</label>
+      <input id="facebookURL2" placeholder="https://www.facebook.com/...">
+    </div>
+    <div class="field">
+      <label>ITEM NAME</label>
+      <input id="facebookItem2" placeholder="e.g. Sony PlayStation 5">
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label>BUYING PRICE (£)</label>
+        <input id="facebookPrice2" type="number" min="0" step=".01" placeholder="100">
+      </div>
+      <div class="field">
+        <label>EXTRA COSTS (£)</label>
+        <input id="facebookCosts2" type="number" min="0" step=".01" value="0">
+      </div>
+    </div>
 
-<div class="page active" id="dashboard">
+    <button class="primary full" onclick="analyseFacebook('2')">Analyse listing →</button>
+    <div id="facebookResult2"></div>
+  </div>
 
-<div class="stats">
+  <div class="panel">
+    <h2>How the research works</h2>
+    <p class="muted small">FLIPCHECK searches active eBay UK listings for comparable items and estimates a reference resale price. Active asking prices are not confirmed sold prices, so always check condition and completed sales before buying.</p>
+  </div>
+</section>
 
-<div class="stat">
-<small>SAVED OPPORTUNITIES</small>
-<strong id="totalDeals">0</strong>
-</div>
+<!-- SAVED DEALS -->
+<section class="page" id="saved">
+  <div class="hero">
+    <div class="eyebrow">Your opportunities</div>
+    <h1>Saved deals.</h1>
+    <p class="muted">Keep track of the items you're considering.</p>
+  </div>
 
-<div class="stat">
-<small>TOTAL POTENTIAL PROFIT</small>
-<strong class="green" id="totalProfit">£0</strong>
-</div>
-
-<div class="stat">
-<small>AVERAGE ROI</small>
-<strong id="averageROI">0%</strong>
-</div>
-
-<div class="stat">
-<small>MINIMUM PROFIT TARGET</small>
-<strong class="green">£50</strong>
-</div>
-
-</div>
-
-<div class="columns">
-
-<div>
-
-<div class="panel">
-
-<div class="panel-heading">
-<h2>Deal discovery</h2>
-<span class="tag">AUTOMATED SEARCH</span>
-</div>
-
-<div class="search-box">
-<input id="searchQuery" placeholder="Search products, e.g. Gaming PC, iPhone, Makita...">
-<div class="filters">
-<button class="filter selected">Electronics</button>
-<button class="filter">Cars & parts</button>
-<button class="filter">Tools</button>
-<button class="filter">Gaming</button>
-<button class="filter">Furniture</button>
-</div>
-</div>
-
-<p class="subtitle">
-Your search area: Bath · 30 miles
-</p>
-
-<div class="empty">
-No live listings yet. Connect a supported listing-data provider to discover real opportunities.
-</div>
-
-</div>
-
-<div class="panel">
-<div class="panel-heading">
-<h2>Recent saved deals</h2>
-<span class="tag">WATCHLIST</span>
-</div>
-<div id="recentDeals" class="empty">No saved deals yet.</div>
-</div>
-
-</div>
-
-<div>
-
-<div class="panel">
-<div class="panel-heading">
-<h2>Quick calculator</h2>
-<span class="tag">PROFIT TOOL</span>
-</div>
-
-<div class="field">
-<label>ITEM NAME</label>
-<input id="itemName" placeholder="e.g. Gaming PC">
-</div>
-
-<div class="field">
-<label>BUYING PRICE (£)</label>
-<input id="buyPrice" type="number" placeholder="100">
-</div>
-
-<div class="field">
-<label>EXPECTED RESALE (£)</label>
-<input id="sellPrice" type="number" placeholder="200">
-</div>
-
-<div class="field">
-<label>EXTRA COSTS (£)</label>
-<input id="extraCosts" type="number" value="0">
-</div>
-
-<button class="primary" onclick="calculate()">ANALYSE PROFIT →</button>
-
-<div class="result" id="result">
-<h3 id="resultName"></h3>
-<strong id="resultProfit"></strong>
-<p id="resultROI"></p>
-<h3 id="resultVerdict"></h3>
-<button class="primary" onclick="saveDeal()">SAVE OPPORTUNITY</button>
-</div>
-
-</div>
-
-<div class="panel">
-<h2>Search configuration</h2>
-<div class="settings-line"><span>Location</span><b>Bath, UK</b></div>
-<div class="settings-line"><span>Radius</span><b>30 miles</b></div>
-<div class="settings-line"><span>Minimum profit</span><b>£50</b></div>
-<div class="settings-line"><span>Scan interval</span><b>30 minutes</b></div>
-</div>
-
-</div>
-</div>
-</div>
-
-<!-- FINDER -->
-
-<div class="page" id="finder">
-<div class="panel">
-<h2>Deal finder</h2>
-<p class="subtitle">Discover underpriced products in your area.</p>
-<div class="field">
-<label>SEARCH ITEM</label>
-<input placeholder="Search products...">
-</div>
-<div class="field">
-<label>CATEGORY</label>
-<select>
-<option>All categories</option>
-<option>Electronics</option>
-<option>Cars & parts</option>
-<option>Tools</option>
-<option>Gaming</option>
-<option>Furniture</option>
-</select>
-</div>
-<div class="empty">
-Live discovery requires an authorised Marketplace data source.
-</div>
-</div>
-</div>
-
-<!-- SAVED -->
-
-<div class="page" id="saved">
-<div class="panel">
-<div class="panel-heading">
-<h2>Saved opportunities</h2>
-<button onclick="exportDeals()">EXPORT CSV</button>
-</div>
-<div id="savedDeals" class="empty">No saved deals yet.</div>
-</div>
-</div>
+  <div class="panel">
+    <div class="panel-head">
+      <h2>Your watchlist</h2>
+      <button onclick="exportDeals()">Export CSV ↓</button>
+    </div>
+    <div id="allDeals" class="deal-list"></div>
+  </div>
+</section>
 
 <!-- CALCULATOR -->
+<section class="page" id="calculator">
+  <div class="hero">
+    <div class="eyebrow">Profit calculator</div>
+    <h1>Run the numbers.</h1>
+    <p class="muted">Calculate your profit before committing to a purchase.</p>
+  </div>
 
-<div class="page" id="calculator">
-<div class="panel">
-<h2>Profit calculator</h2>
-<p class="subtitle">Calculate your potential return before buying.</p>
-<div class="field">
-<label>BUYING PRICE</label>
-<input id="calcBuy" type="number">
-</div>
-<div class="field">
-<label>RESALE PRICE</label>
-<input id="calcSell" type="number">
-</div>
-<div class="field">
-<label>ADDITIONAL COSTS</label>
-<input id="calcCosts" type="number" value="0">
-</div>
-<button class="primary" onclick="calculateExtra()">CALCULATE</button>
-<div id="extraResult"></div>
-</div>
-</div>
+  <div class="panel">
+    <form id="calculatorForm">
+      <div class="field">
+        <label>ITEM NAME</label>
+        <input name="title" required placeholder="e.g. Makita drill set">
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label>BUYING PRICE (£)</label>
+          <input name="buy" type="number" min="0" step=".01" required placeholder="50">
+        </div>
+        <div class="field">
+          <label>EXPECTED RESALE (£)</label>
+          <input name="sell" type="number" min="0" step=".01" required placeholder="120">
+        </div>
+        <div class="field span2">
+          <label>EXTRA COSTS (£)</label>
+          <input name="costs" type="number" min="0" step=".01" value="0">
+        </div>
+      </div>
+
+      <button class="primary full" type="submit">Calculate profit →</button>
+    </form>
+
+    <div id="calculatorResult"></div>
+  </div>
+</section>
 
 <!-- SETTINGS -->
+<section class="page" id="settings">
+  <div class="hero">
+    <div class="eyebrow">Configuration</div>
+    <h1>Settings.</h1>
+    <p class="muted">Your FLIPCHECK setup and connections.</p>
+  </div>
 
-<div class="page" id="settings">
-<div class="panel">
-<h2>Search settings</h2>
-<div class="settings-line"><span>Location</span><b>Bath, Somerset</b></div>
-<div class="settings-line"><span>Search radius</span><b>30 miles</b></div>
-<div class="settings-line"><span>Minimum profit</span><b>£50</b></div>
-<div class="settings-line"><span>Categories</span><b>5 selected</b></div>
-<div class="settings-line"><span>Frequency</span><b>Every 30 minutes</b></div>
-</div>
+  <div class="panel">
+    <h2>Search preferences</h2>
+    <div class="setting-row"><span class="muted">Location</span><b>Bath, Somerset</b></div>
+    <div class="setting-row"><span class="muted">Radius</span><b>30 miles</b></div>
+    <div class="setting-row"><span class="muted">Minimum profit</span><b>£50</b></div>
+    <div class="setting-row"><span class="muted">Scan frequency</span><b>30 minutes</b></div>
+    <div class="divider"></div>
+    <div class="muted small">Electronics · Cars & parts · Tools · Gaming · Furniture</div>
+  </div>
 
-<div class="panel">
-<h2>API connections</h2>
-<p class="subtitle">Connect data sources to enable live research.</p>
-<div class="settings-line"><span>eBay Browse API</span><b>Not connected</b></div>
-<div class="settings-line"><span>Facebook Marketplace</span><b>Not connected</b></div>
-<div class="settings-line"><span>AI product analysis</span><b>Not connected</b></div>
-</div>
-</div>
+  <div class="panel">
+    <h2>eBay connection</h2>
+    <p class="muted small">eBay Browse API is used to find comparable active listings.</p>
+    <div class="setting-row">
+      <span class="muted">API status</span>
+      <b id="ebayState">Checking...</b>
+    </div>
+    <div class="actions">
+      <button class="primary" onclick="checkStatus()">Check connection</button>
+      <button onclick="window.open('https://developer.ebay.com/my/keys','_blank')">eBay developer portal ↗</button>
+    </div>
+    <p class="muted small">Keep your eBay credentials in Vercel Environment Variables. Never put API secrets in this file.</p>
+  </div>
 
-</main>
+  <div class="panel">
+    <h2>Facebook Marketplace</h2>
+    <div class="setting-row">
+      <span class="muted">Listing search</span>
+      <b>Not connected</b>
+    </div>
+    <p class="muted small">Facebook does not offer a general public API for searching ordinary Marketplace listings. The analyser currently uses the details you enter manually. Automatic listing discovery needs a permitted listing-data provider.</p>
+  </div>
+
+  <div class="panel">
+    <h2>About your data</h2>
+    <p class="muted small">Saved deals are stored in this browser. Clearing browser storage may remove them. Export your deals regularly to keep a backup.</p>
+  </div>
+</section>
+
+<footer>
+  FLIPCHECK · Resale estimates are not guarantees. Always check condition, authenticity, collection distance, selling fees and market demand before buying.
+</footer>
+
 </div>
 
 <script>
-
-let deals=JSON.parse(localStorage.getItem("fcDeals")||"[]");
-let currentDeal=null;
-
-function page(name,button){
-
-document.querySelectorAll(".page").forEach(p=>{
-p.classList.remove("active");
-});
-
-document.getElementById(name).classList.add("active");
-
-document.querySelectorAll(".nav button").forEach(b=>{
-b.classList.remove("active");
-});
-
-button.classList.add("active");
-
-const titles={
-dashboard:"Dashboard",
-finder:"Deal finder",
-saved:"Saved deals",
-calculator:"Profit calculator",
-settings:"Settings"
+const DEFAULTS = {
+  minProfit: 50
 };
 
-document.getElementById("pageTitle").textContent=titles[name];
+let deals = [];
 
+try {
+  deals = JSON.parse(localStorage.getItem("flipcheck_deals") || "[]");
+  if (!Array.isArray(deals)) deals = [];
+} catch {
+  deals = [];
 }
 
-function money(n){
-return new Intl.NumberFormat("en-GB",{
-style:"currency",
-currency:"GBP"
-}).format(n);
+function money(value) {
+  return new Intl.NumberFormat("en-GB", {
+    style:"currency",
+    currency:"GBP",
+    maximumFractionDigits:2
+  }).format(Number(value) || 0);
 }
 
-function calculate(){
-
-let name=document.getElementById("itemName").value;
-let buy=Number(document.getElementById("buyPrice").value);
-let sell=Number(document.getElementById("sellPrice").value);
-let costs=Number(document.getElementById("extraCosts").value)||0;
-
-if(!name||buy<=0||sell<=0){
-alert("Please enter the item and valid prices.");
-return;
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
 }
 
-let profit=sell-buy-costs;
-let roi=(profit/buy)*100;
+function calculate(deal) {
+  const buy = Number(deal.buy) || 0;
+  const sell = Number(deal.sell) || 0;
+  const costs = Number(deal.costs) || 0;
+  const profit = sell - buy - costs;
+  const roi = buy > 0 ? profit / buy * 100 : 0;
 
-currentDeal={name,buy,sell,costs,profit,roi};
-
-document.getElementById("result").style.display="block";
-document.getElementById("resultName").textContent=name;
-document.getElementById("resultProfit").textContent=money(profit);
-document.getElementById("resultROI").textContent="Return on investment: "+roi.toFixed(1)+"%";
-
-document.getElementById("resultVerdict").textContent=
-profit>=50?"GOOD DEAL":profit>0?"LOW PROFIT":"AVOID";
-
+  return {profit,roi};
 }
 
-function saveDeal(){
-
-if(!currentDeal)return;
-
-deals.push(currentDeal);
-
-localStorage.setItem("fcDeals",JSON.stringify(deals));
-
-render();
-
-alert("Deal saved!");
-
+function saveDeals() {
+  localStorage.setItem("flipcheck_deals",JSON.stringify(deals));
+  render();
 }
 
-function calculateExtra(){
+function render() {
+  const totalProfit = deals.reduce((sum,d) => sum + calculate(d).profit,0);
+  const averageROI = deals.length
+    ? deals.reduce((sum,d) => sum + calculate(d).roi,0) / deals.length
+    : 0;
 
-let buy=Number(document.getElementById("calcBuy").value);
-let sell=Number(document.getElementById("calcSell").value);
-let costs=Number(document.getElementById("calcCosts").value)||0;
+  document.getElementById("statDeals").textContent = deals.length;
+  document.getElementById("statProfit").textContent = money(totalProfit);
+  document.getElementById("statRoi").textContent = averageROI.toFixed(1) + "%";
 
-if(buy<=0||sell<=0){
-alert("Enter valid prices.");
-return;
+  const dealHTML = list => list.length
+    ? list.slice().reverse().map(d => {
+        const c = calculate(d);
+        const status = c.profit >= DEFAULTS.minProfit
+          ? "MEETS TARGET"
+          : c.profit > 0 ? "BELOW TARGET" : "LOSS";
+
+        const cls = c.profit >= DEFAULTS.minProfit
+          ? ""
+          : c.profit > 0 ? "warn" : "bad";
+
+        return `
+          <div class="deal">
+            <div style="min-width:0">
+              <div class="deal-title">${escapeHTML(d.title)}</div>
+              <div class="deal-meta">
+                Buy ${money(d.buy)} · Resale ${money(d.sell)}
+              </div>
+              <span class="pill ${cls}">${status}</span>
+            </div>
+            <div>
+              <div class="deal-profit">${money(c.profit)}</div>
+              <div class="deal-meta">${c.roi.toFixed(1)}% ROI</div>
+              <div class="deal-actions">
+                <button onclick="viewDeal('${escapeHTML(d.id)}')">Details</button>
+                <button onclick="deleteDeal('${escapeHTML(d.id)}')">Delete</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("")
+    : '<div class="empty">No saved deals yet.</div>';
+
+  document.getElementById("recentDeals").innerHTML =
+    dealHTML(deals.slice(-3));
+
+  document.getElementById("allDeals").innerHTML =
+    dealHTML(deals);
 }
 
-let profit=sell-buy-costs;
-let roi=profit/buy*100;
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(el => {
+    el.classList.toggle("active",el.id === page);
+  });
 
-document.getElementById("extraResult").innerHTML=
-"<h2 class='green'>"+money(profit)+" profit</h2>"+
-"<p>ROI: "+roi.toFixed(1)+"%</p>"+
-"<p>"+(profit>=50?"Meets your profit target.":"Below your £50 target.")+"</p>";
+  document.querySelectorAll("nav button").forEach(btn => {
+    btn.classList.toggle("active",btn.dataset.page === page);
+  });
 
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function render(){
+document.querySelectorAll("nav button").forEach(btn => {
+  btn.addEventListener("click",() => showPage(btn.dataset.page));
+});
 
-let total=deals.reduce((s,d)=>s+d.profit,0);
+function addDeal(deal) {
+  deal.id = deal.id || (
+    crypto.randomUUID
+      ? crypto.randomUUID()
+      : String(Date.now()) + Math.random()
+  );
 
-let roi=deals.length?
-deals.reduce((s,d)=>s+d.roi,0)/deals.length:0;
-
-document.getElementById("totalDeals").textContent=deals.length;
-document.getElementById("totalProfit").textContent=money(total);
-document.getElementById("averageROI").textContent=roi.toFixed(1)+"%";
-
-let html=deals.length?deals.slice().reverse().map((d,i)=>`
-<div class="deal-row">
-<div>
-<b>${escapeHTML(d.name)}</b>
-<div class="deal-description">Buy ${money(d.buy)} · Resale ${money(d.sell)}</div>
-</div>
-<div class="deal-profit">${money(d.profit)}</div>
-</div>
-`).join(""):"No saved deals yet.";
-
-document.getElementById("recentDeals").innerHTML=html;
-document.getElementById("savedDeals").innerHTML=html;
-
+  deal.created = new Date().toISOString();
+  deals.push(deal);
+  saveDeals();
 }
 
-function escapeHTML(s){
-return String(s).replace(/[&<>"']/g,c=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
-})[c]);
+function viewDeal(id) {
+  const deal = deals.find(d => d.id === id);
+  if (!deal) return;
+
+  const c = calculate(deal);
+
+  alert(
+    deal.title + "\n\n" +
+    "Buy: " + money(deal.buy) + "\n" +
+    "Resale: " + money(deal.sell) + "\n" +
+    "Costs: " + money(deal.costs) + "\n\n" +
+    "Estimated profit: " + money(c.profit) + "\n" +
+    "ROI: " + c.roi.toFixed(1) + "%"
+  );
 }
 
-function exportDeals(){
-
-let rows=[
-["Item","Buy","Resale","Costs","Profit","ROI"],
-...deals.map(d=>[d.name,d.buy,d.sell,d.costs,d.profit,d.roi])
-];
-
-let csv=rows.map(r=>r.join(",")).join("\n");
-
-let a=document.createElement("a");
-a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
-a.download="flipcheck-deals.csv";
-a.click();
-
+function deleteDeal(id) {
+  if (!confirm("Delete this saved deal?")) return;
+  deals = deals.filter(d => d.id !== id);
+  saveDeals();
 }
 
-render();
+function exportDeals() {
+  const rows = [
+    ["Item","Buy","Resale","Costs","Profit","ROI","URL"],
+    ...deals.map(d => {
+      const c = calculate(d);
+      return [
+        d.title,d.buy,d.sell,d.costs,c.profit,c.roi,d.url || ""
+      ];
+    })
+  ];
 
-async function analyseFacebook() {
+  const csv = rows.map(row =>
+    row.map(value =>
+      '"' + String(value ?? "").replace(/"/g,'""') + '"'
+    ).join(",")
+  ).join("\n");
 
-  const url = document.getElementById("facebookURL").value.trim();
-  const item = document.getElementById("facebookItem").value.trim();
-  const price = Number(document.getElementById("facebookPrice").value);
-  const costs = Number(document.getElementById("facebookCosts").value) || 0;
+  const blob = new Blob([csv],{type:"text/csv"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "flipcheck-deals.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+}
 
-  const result = document.getElementById("facebookResult");
+function showResult(target,html,error=false) {
+  const el = document.getElementById(target);
+  if (!el) return;
 
-  if (!url || !url.includes("facebook.com")) {
-    alert("Please enter a Facebook Marketplace link.");
+  el.className = "result" + (error ? " error" : "");
+  el.innerHTML = html;
+}
+
+async function analyseFacebook(suffix="") {
+  const url = document.getElementById("facebookURL" + suffix).value.trim();
+  const item = document.getElementById("facebookItem" + suffix).value.trim();
+  const price = Number(document.getElementById("facebookPrice" + suffix).value);
+  const costs = Number(document.getElementById("facebookCosts" + suffix).value) || 0;
+
+  const resultId = "facebookResult" + suffix;
+  const button = suffix
+    ? document.querySelector('#analyser button.primary')
+    : document.getElementById("analyseButton");
+
+  if (!item) {
+    showResult(resultId,"<h3>Enter an item name</h3><p class='muted small'>Tell us what you're looking to buy.</p>",true);
     return;
   }
 
-  if (!item || price <= 0) {
-    alert("Please enter the item name and listing price.");
+  if (!Number.isFinite(price) || price <= 0) {
+    showResult(resultId,"<h3>Enter a valid listing price</h3>",true);
     return;
   }
 
-  result.style.display = "block";
-  result.innerHTML = "<p>Researching resale prices...</p>";
+  if (url && !/^https:\/\/(www\.)?facebook\.com\//i.test(url)) {
+    showResult(resultId,"<h3>Check your listing URL</h3><p class='muted small'>Enter a Facebook Marketplace link beginning with https://www.facebook.com/</p>",true);
+    return;
+  }
+
+  if (button) {
+    button.disabled = true;
+    button.textContent = "Researching listing...";
+  }
+
+  showResult(resultId,
+    "<h3>Researching " + escapeHTML(item) + "...</h3><p class='muted small'>Checking comparable active eBay UK listings.</p>"
+  );
 
   try {
-
     const response = await fetch(
       "/api/ebay-search?q=" + encodeURIComponent(item) + "&limit=10"
     );
 
     const data = await response.json();
 
-    if (!response.ok || !data.items || !data.items.length) {
-      throw new Error(data.error || "No comparable listings found.");
+    if (!response.ok) {
+      throw new Error(data.error || "The eBay research service is unavailable.");
     }
 
-    const prices = data.items
+    const items = Array.isArray(data.items) ? data.items : [];
+
+    const prices = items
       .map(x => Number(x.price))
-      .filter(x => x > 0)
+      .filter(x => Number.isFinite(x) && x > 0)
       .sort((a,b) => a-b);
 
-    const middle = Math.floor(prices.length / 2);
+    if (!prices.length) {
+      showResult(resultId,
+        "<h3>No comparable prices found</h3><p class='muted small'>Try a more specific item name or check your eBay connection.</p>",
+        true
+      );
+      return;
+    }
 
-    const resale = prices.length % 2
+    const middle = Math.floor(prices.length / 2);
+    const median = prices.length % 2
       ? prices[middle]
       : (prices[middle-1] + prices[middle]) / 2;
 
-    const profit = resale - price - costs;
+    const profit = median - price - costs;
     const roi = (profit / price) * 100;
 
-    const verdict =
-      profit >= 50 ? "GOOD DEAL" :
-      profit > 0 ? "NEGOTIATE" :
-      "AVOID";
+    let verdict, verdictClass;
 
-    const saved = {
-      name: item,
-      buy: price,
-      sell: resale,
-      costs: costs,
-      profit: profit,
-      roi: roi,
-      url: url
-    };
+    if (profit >= DEFAULTS.minProfit) {
+      verdict = "Potential deal";
+      verdictClass = "green";
+    } else if (profit > 0) {
+      verdict = "Low profit margin";
+      verdictClass = "";
+    } else {
+      verdict = "Potential loss";
+      verdictClass = "";
+    }
 
-    window.facebookAnalysis = saved;
-
-    result.innerHTML = `
+    showResult(resultId,`
+      <div class="eyebrow">Research complete</div>
       <h3>${escapeHTML(item)}</h3>
-
-      <div class="settings-line">
-        <span>Facebook asking price</span>
-        <b>${money(price)}</b>
+      <div class="result-profit ${verdictClass}">${money(profit)}</div>
+      <b>${verdict}</b>
+      <div class="result-grid">
+        <div class="result-box">
+          <span>Your buying price</span>
+          <b>${money(price)}</b>
+        </div>
+        <div class="result-box">
+          <span>Estimated resale reference</span>
+          <b>${money(median)}</b>
+        </div>
+        <div class="result-box">
+          <span>Extra costs</span>
+          <b>${money(costs)}</b>
+        </div>
+        <div class="result-box">
+          <span>Estimated ROI</span>
+          <b>${roi.toFixed(1)}%</b>
+        </div>
       </div>
-
-      <div class="settings-line">
-        <span>Estimated resale reference</span>
-        <b>${money(resale)}</b>
+      <p class="muted small">${prices.length} active eBay listings compared. This is based on asking prices, not confirmed sold prices.</p>
+      <div class="actions">
+        <button class="primary" onclick="saveAnalysedDeal('${escapeHTML(item).replace(/'/g,"&#39;")}',${price},${median},${costs},'${escapeHTML(url)}')">Save deal</button>
       </div>
+      <div class="divider"></div>
+      <div class="muted small">Check the vehicle/item condition, exact model, mileage, authenticity, fees and collection costs before buying.</div>
+    `);
 
-      <div class="settings-line">
-        <span>Extra costs</span>
-        <b>${money(costs)}</b>
-      </div>
-
-      <h2 class="green">
-        Estimated profit: ${money(profit)}
-      </h2>
-
-      <p>Estimated ROI: ${roi.toFixed(1)}%</p>
-
-      <span class="tag">${verdict}</span>
-
-      <p class="fine">
-        Compared against ${prices.length} active eBay asking prices.
-        This is not verified sold-price data.
-      </p>
-
-      <button class="primary" onclick="saveFacebookDeal()">
-        SAVE THIS DEAL
-      </button>
-
-      <p>
-        <a class="link" href="${escapeHTML(url)}"
-           target="_blank" rel="noopener">
-           Open Facebook listing
-        </a>
-      </p>
-    `;
-
-  } catch(error) {
-
-    result.innerHTML = `
-      <h3>Research unavailable</h3>
-      <p>${escapeHTML(error.message)}</p>
-      <p class="fine">
-        Check your eBay API connection and try again.
-      </p>
-    `;
-
+  } catch (error) {
+    showResult(resultId,
+      "<h3>Research unavailable</h3><p>" +
+      escapeHTML(error.message) +
+      "</p><p class='muted small'>Check your eBay API connection in Settings.</p>",
+      true
+    );
+  } finally {
+    if (button) {
+      button.disabled = false;
+      button.textContent = "Analyse listing →";
+    }
   }
 }
 
-function saveFacebookDeal() {
-
-  if (!window.facebookAnalysis) return;
-
-  const d = window.facebookAnalysis;
-
-  deals.push({
-    name: d.name,
-    buy: d.buy,
-    sell: d.sell,
-    costs: d.costs,
-    profit: d.profit,
-    roi: d.roi
+function saveAnalysedDeal(title,buy,sell,costs,url) {
+  addDeal({
+    title,
+    buy:Number(buy),
+    sell:Number(sell),
+    costs:Number(costs),
+    url
   });
 
-  localStorage.setItem("fcDeals", JSON.stringify(deals));
-
-  render();
-
-  alert("Facebook deal saved!");
+  alert("Deal saved to your watchlist.");
+  showPage("saved");
 }
 
-</script>
+document.getElementById("calculatorForm").addEventListener("submit",e => {
+  e.preventDefault();
 
+  const form = new FormData(e.target);
+  const deal = {
+    title:form.get("title"),
+    buy:Number(form.get("buy")),
+    sell:Number(form.get("sell")),
+    costs:Number(form.get("costs")) || 0
+  };
+
+  const c = calculate(deal);
+
+  document.getElementById("calculatorResult").innerHTML = `
+    <div class="result">
+      <div class="eyebrow">Your calculation</div>
+      <h3>${escapeHTML(deal.title)}</h3>
+      <div class="result-profit ${c.profit >= 0 ? "green" : ""}">${money(c.profit)}</div>
+      <div class="result-grid">
+        <div class="result-box"><span>Return on investment</span><b>${c.roi.toFixed(1)}%</b></div>
+        <div class="result-box"><span>Resale estimate</span><b>${money(deal.sell)}</b></div>
+      </div>
+      <div class="actions">
+        <button class="primary" id="saveCalcButton">Save this deal</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("saveCalcButton").onclick = () => {
+    addDeal(deal);
+    alert("Deal saved.");
+    showPage("saved");
+  };
+});
+
+async function checkStatus() {
+  const status = document.getElementById("connectionStatus");
+  const ebay = document.getElementById("ebayState");
+  const dot = document.getElementById("statusDot");
+
+  status.textContent = "Checking connection...";
+  ebay.textContent = "Checking...";
+
+  try {
+    const response = await fetch("/api/status");
+    const data = await response.json();
+
+    const connected = Boolean(
+      data.ebayConfigured ||
+      data.services?.ebay?.connected
+    );
+
+    ebay.textContent = connected ? "Connected" : "Not configured";
+    ebay.style.color = connected ? "var(--green)" : "var(--amber)";
+
+    status.textContent = connected
+      ? "eBay connected"
+      : "eBay not connected";
+
+    dot.style.background = connected
+      ? "var(--green)"
+      : "var(--amber)";
+
+  } catch {
+    status.textContent = "Status unavailable";
+    ebay.textContent = "Unable to check";
+    dot.style.background = "var(--red)";
+  }
+}
+
+render();
+checkStatus();
+</script>
 </body>
 </html>
